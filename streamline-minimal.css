@@ -1,0 +1,550 @@
+/* ================================================
+   STREAMLINE CONTROL SOLUTIONS
+   MINIMAL CSS v1.2-min
+   Save this file as: streamline-minimal.css
+   ================================================ */
+
+/* ================================================
+   1. CSS VARIABLES - Core Brand Colors Only
+   ================================================ */
+:root {
+    /* Primary Colors */
+    --navy: #004053;
+    --teal: #66CC99;
+    --sienna: #CE712C;
+    --orange: #f05322;
+    
+    /* Neutral Colors */
+    --text: #515151;
+    --text-dark: #004053;
+    --white: #FFFFFF;
+    --gray-light: #f9f9f9;
+    --gray-border: #DDDDDD;
+    
+    /* Essential Opacity Variants */
+    --white-90: rgba(255, 255, 255, 0.9);
+    --navy-10: rgba(0, 64, 83, 0.1);
+    --teal-10: rgba(102, 204, 153, 0.1);
+    --teal-15: rgba(102, 204, 153, 0.15);
+    --sienna-10: rgba(206, 113, 44, 0.1);
+    --black-10: rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================
+   2. RESET & BASE STYLES
+   ================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Merriweather Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--white);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ================================================
+   3. TYPOGRAPHY - Essential Styles Only
+   ================================================ */
+.h1, h1 { 
+    font-family: 'Exo 2', sans-serif; 
+    font-weight: 700; 
+    font-size: 42px; 
+    line-height: 1.2;
+    color: var(--text-dark);
+}
+
+.h2, h2 { 
+    font-family: 'Exo 2', sans-serif; 
+    font-weight: 700; 
+    font-size: 33px; 
+    line-height: 1.3;
+    color: var(--text-dark);
+}
+
+.h3, h3 { 
+    font-family: 'Exo 2', sans-serif; 
+    font-weight: 700; 
+    font-size: 24px; 
+    line-height: 1.3;
+    color: var(--text-dark);
+}
+
+.h4, h4 { 
+    font-family: 'Merriweather', serif; 
+    font-weight: 700; 
+    font-size: 21px; 
+    line-height: 1.4;
+    color: var(--text-dark);
+}
+
+.h5, h5 {
+    font-family: 'Merriweather Sans', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--text-dark);
+}
+
+/* Text Sizes */
+.text-lg { font-size: 19px; line-height: 1.6; }
+.text-md { font-size: 16px; line-height: 1.6; }
+.text-sm { font-size: 14px; line-height: 1.5; }
+.text-xs { font-size: 13px; line-height: 1.5; }
+
+/* Font Weights */
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+/* Text Colors - Most Used */
+.text-navy { color: var(--navy) !important; }
+.text-teal { color: var(--teal) !important; }
+.text-sienna { color: var(--sienna) !important; }
+.text-orange { color: var(--orange) !important; }
+.text-white { color: var(--white) !important; }
+.text-muted { opacity: 0.7; }
+
+/* Text Alignment */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* ================================================
+   4. LAYOUT CONTAINERS
+   ================================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container-sm {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 60px 0;
+}
+
+.section-lg {
+    padding: 80px 0;
+}
+
+/* ================================================
+   5. GRID SYSTEM - Simplified
+   ================================================ */
+.grid-2,
+.grid-3,
+.grid-4 {
+    display: grid;
+    gap: 30px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .h1, h1 { font-size: 32px; }
+    .h2, h2 { font-size: 28px; }
+}
+
+@media (max-width: 992px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ================================================
+   6. HERO SECTIONS - Simplified
+   ================================================ */
+.hero {
+    padding: 80px 0;
+    background: var(--navy);
+    color: var(--white);
+    position: relative;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+}
+
+.hero-teal {
+    background: var(--teal);
+}
+
+.hero .h1,
+.hero .h2,
+.hero .h3,
+.hero h1,
+.hero h2,
+.hero h3 {
+    color: var(--white);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ================================================
+   7. CARDS - Basic Styles
+   ================================================ */
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--black-10);
+}
+
+.card-bordered {
+    border: 1px solid var(--gray-border);
+    box-shadow: none;
+}
+
+.card-teal {
+    background: var(--teal-10);
+    border: 1px solid var(--teal);
+}
+
+.card-navy {
+    background: var(--navy-10);
+    border: 1px solid var(--navy);
+}
+
+.card-sienna {
+    background: var(--sienna-10);
+    border: 1px solid var(--sienna);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--teal-10);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* ================================================
+   8. BUTTONS - Core Styles
+   ================================================ */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* Primary Buttons */
+.btn-primary,
+.btn-primary-teal {
+    background: var(--teal);
+    color: var(--white);
+    border-color: var(--teal);
+}
+
+.btn-primary-navy {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+.btn-primary-orange {
+    background: var(--orange);
+    color: var(--white);
+    border-color: var(--orange);
+}
+
+/* Outline Buttons */
+.btn-outline,
+.btn-outline-teal {
+    background: transparent;
+    color: var(--teal);
+    border-color: var(--teal);
+}
+
+.btn-outline-navy {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-outline-white {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+/* Button Hover States */
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Button Groups */
+.btn-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 250px;
+}
+
+/* ================================================
+   9. BADGES - Simplified
+   ================================================ */
+.badge,
+.section-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-teal {
+    background: var(--teal);
+    color: var(--white);
+}
+
+.badge-navy {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.badge-sienna {
+    background: var(--sienna);
+    color: var(--white);
+}
+
+.badge-outline {
+    background: transparent;
+    border: 1px solid var(--gray-border);
+    color: var(--text);
+}
+
+/* ================================================
+   10. LISTS - Essential Styles
+   ================================================ */
+.list-check,
+.list-dots {
+    padding-left: 25px;
+    list-style: none;
+}
+
+.list-check li,
+.list-dots li {
+    padding: 8px 0;
+    line-height: 1.6;
+}
+
+.list-check li::before {
+    content: "✓";
+    color: var(--teal);
+    font-weight: bold;
+    margin-left: -25px;
+    margin-right: 10px;
+}
+
+.list-dots li::before {
+    content: "•";
+    color: var(--navy);
+    font-weight: bold;
+    margin-left: -25px;
+    margin-right: 10px;
+}
+
+/* ================================================
+   11. FEATURES & STATS
+   ================================================ */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 20px;
+}
+
+.stat-number {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 5px;
+}
+
+/* ================================================
+   12. UTILITY CLASSES - Most Critical Only
+   ================================================ */
+
+/* Margins */
+.m-0 { margin: 0 !important; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+.mt-40 { margin-top: 40px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-15 { margin-bottom: 15px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-30 { margin-bottom: 30px; }
+.mb-40 { margin-bottom: 40px; }
+
+/* Padding */
+.p-0 { padding: 0 !important; }
+.p-20 { padding: 20px; }
+.p-30 { padding: 30px; }
+.pt-20 { padding-top: 20px; }
+.pb-20 { padding-bottom: 20px; }
+.px-20 { padding-left: 20px; padding-right: 20px; }
+.py-20 { padding-top: 20px; padding-bottom: 20px; }
+
+/* Backgrounds */
+.bg-white { background: var(--white); }
+.bg-gray { background: var(--gray-light); }
+.bg-navy { background: var(--navy); }
+.bg-teal { background: var(--teal); }
+.bg-navy-10 { background: var(--navy-10); }
+.bg-teal-10 { background: var(--teal-10); }
+
+/* Borders */
+.border { border: 1px solid var(--gray-border); }
+.border-top { border-top: 1px solid var(--gray-border); }
+.border-bottom { border-bottom: 1px solid var(--gray-border); }
+.border-section { 
+    border-bottom: 1px solid var(--gray-border); 
+    padding-bottom: 60px; 
+    margin-bottom: 60px; 
+}
+
+/* Display */
+.d-none { display: none; }
+.d-block { display: block; }
+.d-inline-block { display: inline-block; }
+.d-flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.align-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-10 { gap: 10px; }
+.gap-20 { gap: 20px; }
+.gap-30 { gap: 30px; }
+
+/* Width Constraints */
+.max-w-600 { max-width: 600px; }
+.max-w-800 { max-width: 800px; }
+.w-100 { width: 100%; }
+
+/* Visual Helpers */
+.rounded { border-radius: 8px; }
+.rounded-lg { border-radius: 12px; }
+.shadow { box-shadow: 0 2px 10px var(--black-10); }
+.shadow-lg { box-shadow: 0 4px 20px var(--black-10); }
+.opacity-70 { opacity: 0.7; }
+.opacity-90 { opacity: 0.9; }
+
+/* ================================================
+   13. RESPONSIVE UTILITIES
+   ================================================ */
+
+/* Hide on mobile */
+@media (max-width: 768px) {
+    .hide-mobile { display: none; }
+    .text-center-mobile { text-align: center; }
+    .btn-group { justify-content: center; }
+}
+
+/* Hide on desktop */
+@media (min-width: 769px) {
+    .hide-desktop { display: none; }
+}
+
+/* ================================================
+   14. COMPONENT PLACEHOLDERS
+   ================================================ */
+.visual-placeholder {
+    background: var(--gray-light);
+    border: 2px dashed var(--gray-border);
+    border-radius: 8px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    opacity: 0.6;
+    font-weight: 600;
+}
+
+.divider {
+    height: 1px;
+    background: var(--gray-border);
+    margin: 30px 0;
+}
+
+.divider-thick {
+    height: 2px;
+    background: var(--navy);
+    width: 60px;
+    margin: 20px 0;
+}
+
+/* ================================================
+   END OF STREAMLINE MINIMAL CSS v1.2-min
+   ================================================ */
